@@ -1,0 +1,5 @@
+numpy>=1.24
+# the conventional baseline; recompute.py skips it if these are missing
+pysentiment2>=0.1.1
+vaderSentiment>=3.3.2
+textblob>=0.20.1

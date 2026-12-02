@@ -1,0 +1,37 @@
+2026-11-19 06:42:46 UTC  start partial-1: 164,220 tasks in the design, cap $19.00, account usage $29.42
+2026-11-19 06:46:06 UTC  chunk: 3000 tasks in 198 s; {'invalid': 6, 'ok': 2990, 'refusal': 3, 'truncated': 1}; left 137,505; spent $0.28
+2026-11-19 06:48:48 UTC  start partial-1: 164,220 tasks in the design, cap $18.40, account usage $30.01
+2026-11-19 06:51:30 UTC  chunk: 3000 tasks in 162 s; {'invalid': 5, 'ok': 2989, 'refusal': 4, 'truncated': 2}; left 131,963; spent $0.35
+2026-11-19 07:00:30 UTC  start partial-1: 164,220 tasks in the design, cap $17.88, account usage $30.54
+2026-11-19 07:04:13 UTC  chunk: 4000 tasks in 221 s; {'invalid': 4, 'ok': 3993, 'refusal': 3}; left 126,524; spent $0.45
+2026-11-19 07:07:27 UTC  chunk: 4000 tasks in 193 s; {'invalid': 6, 'ok': 3984, 'refusal': 7, 'truncated': 3}; left 122,524; spent $0.91
+2026-11-19 07:13:58 UTC  chunk: 4000 tasks in 390 s; {'invalid': 8, 'ok': 3974, 'refusal': 4, 'truncated': 2, 'unavailable': 12}; left 118,524; spent $1.36
+2026-11-19 07:17:01 UTC  chunk: 4000 tasks in 182 s; {'invalid': 6, 'ok': 3987, 'refusal': 5, 'truncated': 2}; left 114,524; spent $1.76
+2026-11-19 07:20:03 UTC  chunk: 4000 tasks in 180 s; {'invalid': 8, 'ok': 3987, 'refusal': 3, 'truncated': 2}; left 110,524; spent $2.25
+2026-11-19 07:23:07 UTC  chunk: 4000 tasks in 183 s; {'invalid': 8, 'ok': 3990, 'refusal': 1, 'truncated': 1}; left 106,524; spent $2.69
+2026-11-19 12:08:49 UTC  start partial-1: 164,220 tasks in the design, cap $14.79, account usage $33.63
+2026-11-19 12:12:25 UTC  chunk: 4000 tasks in 215 s; {'invalid': 5, 'ok': 3991, 'refusal': 3, 'truncated': 1}; left 99,608; spent $0.45
+2026-11-19 12:15:25 UTC  chunk: 4000 tasks in 178 s; {'invalid': 4, 'ok': 3991, 'refusal': 2, 'truncated': 3}; left 95,608; spent $0.89
+2026-11-19 12:21:44 UTC  chunk: 4000 tasks in 377 s; {'invalid': 5, 'ok': 3971, 'refusal': 4, 'truncated': 2, 'unavailable': 18}; left 91,608; spent $1.36
+2026-11-19 12:25:28 UTC  chunk: 4000 tasks in 222 s; {'invalid': 2, 'ok': 3996, 'refusal': 1, 'truncated': 1}; left 87,608; spent $1.68
+2026-11-19 12:28:34 UTC  chunk: 4000 tasks in 183 s; {'invalid': 7, 'ok': 3991, 'refusal': 2}; left 83,608; spent $2.27
+2026-11-19 12:31:39 UTC  chunk: 4000 tasks in 183 s; {'invalid': 3, 'ok': 3988, 'refusal': 6, 'truncated': 3}; left 79,608; spent $2.74
+2026-11-19 12:34:45 UTC  chunk: 4000 tasks in 184 s; {'invalid': 4, 'ok': 3988, 'refusal': 4, 'truncated': 4}; left 75,608; spent $3.24
+2026-11-19 12:38:07 UTC  chunk: 4000 tasks in 199 s; {'invalid': 6, 'ok': 3987, 'refusal': 4, 'truncated': 3}; left 71,608; spent $3.70
+2026-11-19 12:41:09 UTC  chunk: 4000 tasks in 180 s; {'decline': 1, 'invalid': 3, 'ok': 3993, 'refusal': 3}; left 67,608; spent $4.14
+2026-11-19 12:44:25 UTC  chunk: 4000 tasks in 193 s; {'decline': 1, 'invalid': 4, 'ok': 3991, 'refusal': 4}; left 63,608; spent $4.61
+2026-11-19 13:03:06 UTC  start partial-1: 164,220 tasks in the design, cap $10.15, account usage $38.27
+2026-11-19 13:07:34 UTC  chunk: 6000 tasks in 265 s; {'decline': 1, 'invalid': 10, 'ok': 5981, 'refusal': 5, 'truncated': 3}; left 57,421; spent $0.70
+2026-11-19 13:11:59 UTC  chunk: 6000 tasks in 262 s; {'invalid': 9, 'ok': 5982, 'refusal': 5, 'truncated': 4}; left 51,421; spent $1.39
+2026-11-19 13:17:11 UTC  chunk: 6000 tasks in 309 s; {'invalid': 7, 'ok': 5977, 'refusal': 14, 'truncated': 2}; left 45,421; spent $2.12
+2026-11-19 13:21:37 UTC  chunk: 6000 tasks in 262 s; {'invalid': 8, 'ok': 5986, 'refusal': 5, 'truncated': 1}; left 39,421; spent $2.82
+2026-11-19 13:26:19 UTC  chunk: 6000 tasks in 279 s; {'decline': 1, 'invalid': 9, 'ok': 5982, 'refusal': 6, 'truncated': 2}; left 33,421; spent $3.48
+2026-11-19 13:30:52 UTC  chunk: 6000 tasks in 270 s; {'decline': 1, 'invalid': 15, 'ok': 5972, 'refusal': 5, 'truncated': 7}; left 27,421; spent $4.17
+2026-11-19 13:38:03 UTC  chunk: 6000 tasks in 427 s; {'invalid': 8, 'ok': 5987, 'refusal': 4, 'truncated': 1}; left 21,421; spent $4.82
+2026-11-19 22:30:42 UTC  start partial-1: 164,220 tasks in the design, cap $5.17, account usage $43.25
+2026-11-19 22:35:13 UTC  chunk: 6000 tasks in 266 s; {'decline': 1, 'invalid': 5, 'ok': 5989, 'refusal': 4, 'truncated': 1}; left 14,134; spent $0.69
+2026-11-19 22:40:01 UTC  chunk: 6000 tasks in 283 s; {'invalid': 39, 'ok': 5953, 'refusal': 7, 'truncated': 1}; left 8,134; spent $1.39
+2026-11-19 22:44:24 UTC  chunk: 6000 tasks in 259 s; {'invalid': 56, 'ok': 5932, 'refusal': 9, 'truncated': 3}; left 2,134; spent $2.07
+2026-11-19 22:46:24 UTC  chunk: 2134 tasks in 115 s; {'invalid': 8, 'ok': 2121, 'refusal': 4, 'truncated': 1}; left 0; spent $2.36
+2026-11-19 22:46:37 UTC  retry 1: {'ok': 30}
+2026-11-19 22:46:45 UTC  finished after 16 min; spent $2.36

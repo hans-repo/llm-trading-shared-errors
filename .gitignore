@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+# runs unpacked for further collection; the repository stores them compressed
+data/*/*.jsonl
+# macro files that recompute.py writes alongside values.json, which holds the same values
+results/*.tex

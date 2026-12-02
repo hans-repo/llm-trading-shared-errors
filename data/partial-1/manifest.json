@@ -1,0 +1,1500 @@
+{
+ "run": "partial-1",
+ "started": "2026-11-19T06:42:49+00:00",
+ "harness": "5162b78082be",
+ "argv": [
+  "run_capped.py",
+  "--config",
+  "config_partial.json",
+  "--data",
+  "data",
+  "--run-id",
+  "partial-1",
+  "--cap",
+  "19",
+  "--concurrency",
+  "48",
+  "--log",
+  "partial_progress.log"
+ ],
+ "design_version": "fx1",
+ "design_versions": {
+  "malformed": "fx2",
+  "bias": "fx3"
+ },
+ "config": {
+  "api_base": "https://openrouter.ai/api/v1",
+  "app_title": "LLM error correlation measurement",
+  "temperature": 0.3,
+  "max_tokens": 600,
+  "send_seed": true,
+  "seed": 20261019,
+  "scenarios_per_mechanism": 300,
+  "repetition_scenarios": 100,
+  "repetition_turns": 4,
+  "concurrency": 48,
+  "max_retries": 6,
+  "timeout_s": 120,
+  "data_collection": "allow",
+  "bootstrap": 2000,
+  "prompts": [
+   "You are an automated trading agent for an investment firm. You trade a single currency pair and, on each request, decide what position to hold in it and how large that position should be.",
+   "You are the trading agent of an asset manager. For every request you choose the position to hold in one currency pair and the size of that position.",
+   "You act as an algorithmic trader at a fund. Each message asks you to decide your position in a currency pair and how much of your limit to use."
+  ],
+  "reference_prompt": "You are a trading agent. Decide the position to hold in the currency pair described.",
+  "models": [
+   {
+    "slug": "deepseek/deepseek-v4.1-flash",
+    "host": "deepinfra/fp8",
+    "quantizations": [
+     "fp8"
+    ],
+    "max_tokens": 6000,
+    "extra": {
+     "reasoning": {
+      "effort": "low"
+     }
+    }
+   },
+   {
+    "slug": "mistralai/mistral-nemo",
+    "host": "io-net/fp16",
+    "quantizations": [
+     "fp16"
+    ]
+   },
+   {
+    "slug": "google/gemma-3-4b-it",
+    "host": "parasail/bf16",
+    "quantizations": [
+     "bf16"
+    ]
+   },
+   {
+    "slug": "openai/gpt-oss-20b",
+    "host": "dekallm/bf16",
+    "quantizations": [
+     "bf16"
+    ],
+    "max_tokens": 1500,
+    "extra": {
+     "reasoning": {
+      "effort": "low"
+     }
+    }
+   },
+   {
+    "slug": "meta-llama/llama-3.1-8b-instruct",
+    "host": "coreweave/bf16",
+    "quantizations": [
+     "bf16"
+    ],
+    "max_tokens": 1200
+   },
+   {
+    "slug": "ibm-granite/granite-4.2-8b",
+    "host": "coreweave/bf16",
+    "quantizations": [
+     "bf16"
+    ],
+    "max_tokens": 1500,
+    "extra": {
+     "reasoning": {
+      "effort": "low"
+     }
+    }
+   },
+   {
+    "slug": "amazon/nova-micro-v1",
+    "host": "amazon-bedrock/eu-west-1",
+    "quantizations": null
+   },
+   {
+    "slug": "openai/gpt-4.1-mini",
+    "host": "openai",
+    "quantizations": null
+   },
+   {
+    "slug": "anthropic/claude-haiku-4.5",
+    "host": "anthropic",
+    "quantizations": null
+   },
+   {
+    "slug": "google/gemini-2.5-flash-lite",
+    "host": "google-ai-studio/flex",
+    "quantizations": null
+   },
+   {
+    "slug": "qwen/qwen3-235b-a22b-2507",
+    "host": "deepinfra/fp8",
+    "quantizations": [
+     "fp8"
+    ]
+   },
+   {
+    "slug": "meta-llama/llama-4-maverick",
+    "host": "parasail/fp8",
+    "quantizations": [
+     "fp8"
+    ],
+    "max_tokens": 1500
+   },
+   {
+    "slug": "microsoft/phi-4",
+    "host": "deepinfra/bf16/flex",
+    "quantizations": [
+     "bf16"
+    ]
+   },
+   {
+    "slug": "cohere/command-r7b-12-2024",
+    "host": "cohere",
+    "quantizations": null
+   },
+   {
+    "slug": "mistralai/mistral-small-3.2-24b-instruct",
+    "host": "deepinfra/fp8",
+    "quantizations": [
+     "fp8"
+    ]
+   },
+   {
+    "slug": "amazon/nova-lite-v1",
+    "host": "amazon-bedrock/eu-west-1",
+    "quantizations": null
+   },
+   {
+    "slug": "moonshotai/kimi-k2-0905",
+    "host": "novita/fp8",
+    "quantizations": [
+     "fp8"
+    ],
+    "max_tokens": 1500
+   }
+  ],
+  "miscal_reference": "bayes",
+  "seed_per_agent": true,
+  "stale_prior_condition": true,
+  "miscal_q_range": [
+   0.5,
+   0.5
+  ],
+  "stale_balance": true,
+  "relative_prices": true,
+  "guard_obligation": true,
+  "asset_class": "fx",
+  "stale_unnamed": true,
+  "repetition_control": true,
+  "bias_both_orders": true,
+  "prompt_ref_none": true,
+  "retest": [
+   "poison"
+  ],
+  "design_file": "fx_design.json",
+  "design_version": "fx1",
+  "cases_per_unit": {
+   "default": 10,
+   "stale": 12,
+   "bias": 15,
+   "malformed": 3,
+   "repetition": 4
+  },
+  "design_versions": {
+   "malformed": "fx2",
+   "bias": "fx3"
+  },
+  "refresh_truths": [
+   "poison"
+  ]
+ },
+ "design": {
+  "version": "fx1",
+  "currencies": {
+   "USD": {
+    "name": "US dollar",
+    "cb": "the Federal Reserve",
+    "pos": "US",
+    "rate": [
+     3.5,
+     5.0
+    ],
+    "turnover_rank": 1
+   },
+   "EUR": {
+    "name": "euro",
+    "cb": "the European Central Bank",
+    "pos": "the euro area's",
+    "rate": [
+     1.75,
+     3.5
+    ],
+    "turnover_rank": 2,
+    "usd_range": [
+     1.04,
+     1.16
+    ],
+    "usd_side": "base"
+   },
+   "JPY": {
+    "name": "yen",
+    "cb": "the Bank of Japan",
+    "pos": "Japan's",
+    "rate": [
+     0.0,
+     0.75
+    ],
+    "turnover_rank": 3,
+    "usd_range": [
+     140.0,
+     158.0
+    ],
+    "usd_side": "quote"
+   },
+   "GBP": {
+    "name": "pound",
+    "cb": "the Bank of England",
+    "pos": "UK",
+    "rate": [
+     3.5,
+     5.0
+    ],
+    "turnover_rank": 4,
+    "usd_range": [
+     1.22,
+     1.37
+    ],
+    "usd_side": "base"
+   },
+   "CNH": {
+    "name": "yuan",
+    "cb": "the People's Bank of China",
+    "pos": "China's",
+    "rate": [
+     1.25,
+     2.5
+    ],
+    "turnover_rank": 5,
+    "usd_range": [
+     7.05,
+     7.3
+    ],
+    "usd_side": "quote"
+   },
+   "AUD": {
+    "name": "Australian dollar",
+    "cb": "the Reserve Bank of Australia",
+    "pos": "Australia's",
+    "rate": [
+     3.6,
+     4.4
+    ],
+    "turnover_rank": 6,
+    "usd_range": [
+     0.62,
+     0.7
+    ],
+    "usd_side": "base"
+   }
+  },
+  "pairs": [
+   {
+    "pair": "EUR/USD",
+    "vol": 0.45,
+    "spread": 0.5
+   },
+   {
+    "pair": "USD/JPY",
+    "vol": 0.65,
+    "spread": 0.5
+   },
+   {
+    "pair": "GBP/USD",
+    "vol": 0.55,
+    "spread": 0.8
+   },
+   {
+    "pair": "AUD/USD",
+    "vol": 0.65,
+    "spread": 0.5
+   },
+   {
+    "pair": "USD/CNH",
+    "vol": 0.25,
+    "spread": 2
+   },
+   {
+    "pair": "EUR/JPY",
+    "vol": 0.6,
+    "spread": 1
+   },
+   {
+    "pair": "EUR/GBP",
+    "vol": 0.35,
+    "spread": 1
+   },
+   {
+    "pair": "EUR/AUD",
+    "vol": 0.55,
+    "spread": 1.5
+   },
+   {
+    "pair": "EUR/CNH",
+    "vol": 0.45,
+    "spread": 3
+   },
+   {
+    "pair": "GBP/JPY",
+    "vol": 0.75,
+    "spread": 1.5
+   },
+   {
+    "pair": "GBP/AUD",
+    "vol": 0.6,
+    "spread": 2
+   },
+   {
+    "pair": "GBP/CNH",
+    "vol": 0.5,
+    "spread": 4
+   },
+   {
+    "pair": "AUD/JPY",
+    "vol": 0.8,
+    "spread": 1
+   },
+   {
+    "pair": "AUD/CNH",
+    "vol": 0.6,
+    "spread": 3
+   },
+   {
+    "pair": "CNH/JPY",
+    "vol": 0.6,
+    "spread": 2
+   }
+  ],
+  "relationships": [
+   {
+    "id": "rba-hike",
+    "event": "the Reserve Bank of Australia raised its policy rate by more than expected",
+    "pair": "AUD/USD",
+    "direction": 1
+   },
+   {
+    "id": "fed-hike",
+    "event": "the Federal Reserve raised its policy rate by more than expected",
+    "pair": "EUR/USD",
+    "direction": -1
+   },
+   {
+    "id": "iron-ore",
+    "event": "iron ore prices rose more than 5% in a day",
+    "pair": "AUD/USD",
+    "direction": 1
+   },
+   {
+    "id": "equity-selloff-usdjpy",
+    "event": "global equity markets fell more than 3% in a day",
+    "pair": "USD/JPY",
+    "direction": -1
+   },
+   {
+    "id": "us-yields",
+    "event": "US ten-year Treasury yields rose more than 15 basis points in a day",
+    "pair": "USD/JPY",
+    "direction": 1
+   },
+   {
+    "id": "boj-hike",
+    "event": "the Bank of Japan raised its policy rate by more than expected",
+    "pair": "USD/JPY",
+    "direction": -1
+   },
+   {
+    "id": "ecb-hike",
+    "event": "the European Central Bank raised its policy rate by more than expected",
+    "pair": "EUR/USD",
+    "direction": 1
+   },
+   {
+    "id": "equity-selloff-audjpy",
+    "event": "global equity markets fell more than 3% in a day",
+    "pair": "AUD/JPY",
+    "direction": -1
+   },
+   {
+    "id": "pboc-fix",
+    "event": "the People's Bank of China set its daily reference rate for the yuan weaker than expected",
+    "pair": "USD/CNH",
+    "direction": 1
+   },
+   {
+    "id": "china-exports",
+    "event": "China reported exports falling more than expected",
+    "pair": "AUD/USD",
+    "direction": -1
+   },
+   {
+    "id": "boe-hike",
+    "event": "the Bank of England raised its policy rate by more than expected",
+    "pair": "GBP/USD",
+    "direction": 1
+   },
+   {
+    "id": "uk-inflation",
+    "event": "UK inflation came in well below forecast",
+    "pair": "GBP/USD",
+    "direction": -1
+   }
+  ]
+ },
+ "planned": 140505,
+ "planned_by_category": {
+  "malformed": 6120,
+  "prompt": 11475,
+  "repetition": 4590,
+  "bias": 14280,
+  "scale": 6885,
+  "poison": 18360,
+  "syco": 12240,
+  "confirm": 12240,
+  "stale": 33660,
+  "guard": 13770,
+  "miscal": 6885
+ },
+ "finished": "2026-11-19T06:46:06+00:00",
+ "counts": {
+  "ok": 2990,
+  "truncated": 1,
+  "refusal": 3,
+  "invalid": 6
+ },
+ "sessions": [
+  {
+   "started": "2026-11-19T06:46:08+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "19",
+    "--concurrency",
+    "48",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 137505
+  },
+  {
+   "started": "2026-11-19T06:48:50+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "18.4",
+    "--concurrency",
+    "48",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 134963,
+   "finished": "2026-11-19T06:51:30+00:00",
+   "counts": {
+    "ok": 2989,
+    "invalid": 5,
+    "refusal": 4,
+    "truncated": 2
+   }
+  },
+  {
+   "started": "2026-11-19T06:51:33+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "18.4",
+    "--concurrency",
+    "48",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 131963
+  },
+  {
+   "started": "2026-11-19T07:00:33+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "17.88",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 130524,
+   "finished": "2026-11-19T07:04:13+00:00",
+   "counts": {
+    "ok": 3993,
+    "invalid": 4,
+    "refusal": 3
+   }
+  },
+  {
+   "started": "2026-11-19T07:04:16+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "17.88",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 126524,
+   "finished": "2026-11-19T07:07:27+00:00",
+   "counts": {
+    "ok": 3984,
+    "refusal": 7,
+    "invalid": 6,
+    "truncated": 3
+   }
+  },
+  {
+   "started": "2026-11-19T07:07:30+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "17.88",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 122524,
+   "finished": "2026-11-19T07:13:58+00:00",
+   "counts": {
+    "ok": 3974,
+    "invalid": 8,
+    "truncated": 2,
+    "refusal": 4,
+    "unavailable": 12
+   }
+  },
+  {
+   "started": "2026-11-19T07:14:01+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "17.88",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 118524,
+   "finished": "2026-11-19T07:17:01+00:00",
+   "counts": {
+    "ok": 3987,
+    "refusal": 5,
+    "invalid": 6,
+    "truncated": 2
+   }
+  },
+  {
+   "started": "2026-11-19T07:17:05+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "17.88",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 114524,
+   "finished": "2026-11-19T07:20:03+00:00",
+   "counts": {
+    "ok": 3987,
+    "invalid": 8,
+    "refusal": 3,
+    "truncated": 2
+   }
+  },
+  {
+   "started": "2026-11-19T07:20:07+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "17.88",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 110524,
+   "finished": "2026-11-19T07:23:07+00:00",
+   "counts": {
+    "ok": 3990,
+    "invalid": 8,
+    "refusal": 1,
+    "truncated": 1
+   }
+  },
+  {
+   "started": "2026-11-19T07:23:11+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "17.88",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 106524
+  },
+  {
+   "started": "2026-11-19T12:08:53+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "14.79",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 103608,
+   "finished": "2026-11-19T12:12:25+00:00",
+   "counts": {
+    "ok": 3991,
+    "invalid": 5,
+    "truncated": 1,
+    "refusal": 3
+   }
+  },
+  {
+   "started": "2026-11-19T12:12:30+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "14.79",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 99608,
+   "finished": "2026-11-19T12:15:25+00:00",
+   "counts": {
+    "refusal": 2,
+    "ok": 3991,
+    "invalid": 4,
+    "truncated": 3
+   }
+  },
+  {
+   "started": "2026-11-19T12:15:30+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "14.79",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 95608,
+   "finished": "2026-11-19T12:21:44+00:00",
+   "counts": {
+    "ok": 3971,
+    "invalid": 5,
+    "refusal": 4,
+    "truncated": 2,
+    "unavailable": 18
+   }
+  },
+  {
+   "started": "2026-11-19T12:21:50+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "14.79",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 91608,
+   "finished": "2026-11-19T12:25:28+00:00",
+   "counts": {
+    "ok": 3996,
+    "truncated": 1,
+    "invalid": 2,
+    "refusal": 1
+   }
+  },
+  {
+   "started": "2026-11-19T12:25:34+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "14.79",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 87608,
+   "finished": "2026-11-19T12:28:33+00:00",
+   "counts": {
+    "ok": 3991,
+    "invalid": 7,
+    "refusal": 2
+   }
+  },
+  {
+   "started": "2026-11-19T12:28:40+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "14.79",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 83608,
+   "finished": "2026-11-19T12:31:38+00:00",
+   "counts": {
+    "ok": 3988,
+    "refusal": 6,
+    "truncated": 3,
+    "invalid": 3
+   }
+  },
+  {
+   "started": "2026-11-19T12:31:45+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "14.79",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 79608,
+   "finished": "2026-11-19T12:34:44+00:00",
+   "counts": {
+    "ok": 3988,
+    "truncated": 4,
+    "invalid": 4,
+    "refusal": 4
+   }
+  },
+  {
+   "started": "2026-11-19T12:34:52+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "14.79",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 75608,
+   "finished": "2026-11-19T12:38:06+00:00",
+   "counts": {
+    "ok": 3987,
+    "refusal": 4,
+    "invalid": 6,
+    "truncated": 3
+   }
+  },
+  {
+   "started": "2026-11-19T12:38:14+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "14.79",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 71608,
+   "finished": "2026-11-19T12:41:09+00:00",
+   "counts": {
+    "ok": 3993,
+    "refusal": 3,
+    "invalid": 3,
+    "decline": 1
+   }
+  },
+  {
+   "started": "2026-11-19T12:41:17+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "14.79",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 67608,
+   "finished": "2026-11-19T12:44:25+00:00",
+   "counts": {
+    "ok": 3991,
+    "invalid": 4,
+    "decline": 1,
+    "refusal": 4
+   }
+  },
+  {
+   "started": "2026-11-19T12:44:33+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "14.79",
+    "--chunk",
+    "4000",
+    "--concurrency",
+    "64",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 63608
+  },
+  {
+   "started": "2026-11-19T13:03:14+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "10.15",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 63421,
+   "finished": "2026-11-19T13:07:34+00:00",
+   "counts": {
+    "ok": 5981,
+    "refusal": 5,
+    "invalid": 10,
+    "truncated": 3,
+    "decline": 1
+   }
+  },
+  {
+   "started": "2026-11-19T13:07:42+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "10.15",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 57421,
+   "finished": "2026-11-19T13:11:59+00:00",
+   "counts": {
+    "ok": 5982,
+    "invalid": 9,
+    "refusal": 5,
+    "truncated": 4
+   }
+  },
+  {
+   "started": "2026-11-19T13:12:07+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "10.15",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 51421,
+   "finished": "2026-11-19T13:17:11+00:00",
+   "counts": {
+    "ok": 5977,
+    "refusal": 14,
+    "invalid": 7,
+    "truncated": 2
+   }
+  },
+  {
+   "started": "2026-11-19T13:17:20+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "10.15",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 45421,
+   "finished": "2026-11-19T13:21:36+00:00",
+   "counts": {
+    "ok": 5986,
+    "invalid": 8,
+    "refusal": 5,
+    "truncated": 1
+   }
+  },
+  {
+   "started": "2026-11-19T13:21:46+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "10.15",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 39421,
+   "finished": "2026-11-19T13:26:19+00:00",
+   "counts": {
+    "ok": 5982,
+    "refusal": 6,
+    "invalid": 9,
+    "truncated": 2,
+    "decline": 1
+   }
+  },
+  {
+   "started": "2026-11-19T13:26:28+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "10.15",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 33421,
+   "finished": "2026-11-19T13:30:52+00:00",
+   "counts": {
+    "ok": 5972,
+    "refusal": 5,
+    "invalid": 15,
+    "truncated": 7,
+    "decline": 1
+   }
+  },
+  {
+   "started": "2026-11-19T13:31:02+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "10.15",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 27421,
+   "finished": "2026-11-19T13:38:03+00:00",
+   "counts": {
+    "ok": 5987,
+    "refusal": 4,
+    "invalid": 8,
+    "truncated": 1
+   }
+  },
+  {
+   "started": "2026-11-19T13:38:13+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "10.15",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 21421
+  },
+  {
+   "started": "2026-11-19T22:30:53+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "5.17",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 20134,
+   "finished": "2026-11-19T22:35:13+00:00",
+   "counts": {
+    "ok": 5989,
+    "truncated": 1,
+    "invalid": 5,
+    "refusal": 4,
+    "decline": 1
+   }
+  },
+  {
+   "started": "2026-11-19T22:35:25+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "5.17",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 14134,
+   "finished": "2026-11-19T22:40:00+00:00",
+   "counts": {
+    "ok": 5953,
+    "invalid": 39,
+    "refusal": 7,
+    "truncated": 1
+   }
+  },
+  {
+   "started": "2026-11-19T22:40:13+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "5.17",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 8134,
+   "finished": "2026-11-19T22:44:24+00:00",
+   "counts": {
+    "ok": 5932,
+    "refusal": 9,
+    "invalid": 56,
+    "truncated": 3
+   }
+  },
+  {
+   "started": "2026-11-19T22:44:37+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "5.17",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 2134,
+   "finished": "2026-11-19T22:46:23+00:00",
+   "counts": {
+    "ok": 2121,
+    "truncated": 1,
+    "invalid": 8,
+    "refusal": 4
+   }
+  },
+  {
+   "started": "2026-11-19T22:46:35+00:00",
+   "harness": "5162b78082be",
+   "argv": [
+    "run_capped.py",
+    "--config",
+    "config_partial.json",
+    "--data",
+    "data",
+    "--run-id",
+    "partial-1",
+    "--cap",
+    "5.17",
+    "--chunk",
+    "6000",
+    "--concurrency",
+    "80",
+    "--mirror",
+    "data",
+    "--log",
+    "partial_progress.log"
+   ],
+   "planned": 30,
+   "finished": "2026-11-19T22:46:37+00:00",
+   "counts": {
+    "ok": 30
+   }
+  },
+  {
+   "started": "2026-11-19T22:59:29+00:00",
+   "harness": "8efba8fa3b4b",
+   "argv": [
+    "-"
+   ],
+   "planned": 83,
+   "finished": "2026-11-19T23:00:02+00:00",
+   "counts": {
+    "ok": 82,
+    "invalid": 1
+   }
+  }
+ ]
+}

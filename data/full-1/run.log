@@ -1,0 +1,32 @@
+2026-11-26 10:25:44 UTC  start full-1: cap $31.00, usage by key $0.0001
+2026-11-26 10:28:24 UTC  slice: posed 3007 in 159 s (18.9/s), {'invalid': 2, 'ok': 2987, 'refusal': 12, 'truncated': 6}, not posed 4993; left 212,633; spent $0.27 of $31.00; call 160 s
+2026-11-26 10:36:55 UTC  slice: posed 5713 in 160 s (35.8/s), {'invalid': 9, 'ok': 5677, 'refusal': 24, 'truncated': 3}, not posed 6287; left 228,850; spent $0.96 of $31.00; call 160 s
+2026-11-26 10:39:50 UTC  slice: posed 7556 in 159 s (47.5/s), {'decline': 1, 'empty': 1, 'error': 1, 'invalid': 19, 'ok': 7484, 'refusal': 40, 'truncated': 10}, not posed 6444; left 221,294; spent $1.97 of $31.00; call 162 s
+2026-11-26 10:42:46 UTC  slice: posed 9679 in 160 s (60.5/s), {'decline': 1, 'error': 4, 'invalid': 8, 'ok': 9619, 'refusal': 39, 'truncated': 8}, not posed 6321; left 211,615; spent $3.32 of $31.00; call 160 s
+2026-11-26 10:46:17 UTC  slice: posed 10030 in 160 s (62.7/s), {'error': 3, 'invalid': 13, 'ok': 9953, 'refusal': 51, 'truncated': 10}, not posed 7970; left 201,585; spent $4.33 of $31.00; call 161 s
+2026-11-26 10:49:18 UTC  slice: posed 7252 in 160 s (45.3/s), {'error': 2, 'invalid': 10, 'ok': 7206, 'refusal': 28, 'truncated': 6}, not posed 10748; left 194,333; spent $5.42 of $31.00; call 161 s
+2026-11-26 10:52:10 UTC  slice: posed 10166 in 159 s (63.9/s), {'invalid': 11, 'ok': 10093, 'refusal': 55, 'truncated': 7}, not posed 7834; left 184,167; spent $6.76 of $31.00; call 163 s
+2026-11-26 10:55:04 UTC  slice: posed 9631 in 160 s (60.2/s), {'invalid': 5, 'ok': 9574, 'refusal': 44, 'truncated': 8}, not posed 8369; left 174,536; spent $7.96 of $31.00; call 160 s
+2026-11-26 10:57:54 UTC  slice: posed 9084 in 159 s (57.1/s), {'decline': 1, 'invalid': 16, 'ok': 9020, 'refusal': 43, 'truncated': 4}, not posed 8916; left 165,452; spent $9.13 of $31.00; call 161 s
+2026-11-26 11:00:44 UTC  slice: posed 8780 in 159 s (55.2/s), {'invalid': 9, 'ok': 8718, 'refusal': 42, 'truncated': 11}, not posed 9220; left 156,672; spent $10.19 of $31.00; call 160 s
+2026-11-26 11:03:36 UTC  slice: posed 8206 in 159 s (51.6/s), {'invalid': 6, 'ok': 8170, 'refusal': 27, 'truncated': 3}, not posed 9794; left 148,466; spent $11.31 of $31.00; call 160 s
+2026-11-26 11:06:31 UTC  slice: posed 8459 in 160 s (52.9/s), {'decline': 2, 'invalid': 7, 'ok': 8399, 'refusal': 41, 'truncated': 10}, not posed 9541; left 140,007; spent $12.47 of $31.00; call 161 s
+2026-11-26 11:09:21 UTC  slice: posed 8463 in 159 s (53.1/s), {'decline': 1, 'invalid': 7, 'ok': 8410, 'refusal': 37, 'truncated': 8}, not posed 9537; left 131,544; spent $13.50 of $31.00; call 162 s
+2026-11-26 11:09:51 UTC  cap raised from $31 to $35 at the user's request
+2026-11-26 11:12:28 UTC  slice: posed 9641 in 154 s (62.6/s), {'invalid': 7, 'ok': 9582, 'refusal': 45, 'truncated': 7}, not posed 8359; left 121,903; spent $14.44 of $35.00; call 156 s
+2026-11-26 11:15:15 UTC  slice: posed 8600 in 154 s (55.8/s), {'invalid': 5, 'ok': 8549, 'refusal': 39, 'truncated': 7}, not posed 9400; left 113,303; spent $15.74 of $35.00; call 155 s
+2026-11-26 11:18:09 UTC  slice: posed 7914 in 154 s (51.4/s), {'invalid': 6, 'ok': 7870, 'refusal': 33, 'truncated': 5}, not posed 10086; left 105,389; spent $16.77 of $35.00; call 156 s
+2026-11-26 11:21:22 UTC  slice: posed 8010 in 154 s (51.9/s), {'invalid': 10, 'ok': 7962, 'refusal': 28, 'truncated': 10}, not posed 9990; left 97,379; spent $17.75 of $35.00; call 159 s
+2026-11-26 11:24:11 UTC  slice: posed 8241 in 155 s (53.1/s), {'invalid': 9, 'ok': 8183, 'refusal': 41, 'truncated': 8}, not posed 9759; left 89,138; spent $18.73 of $35.00; call 156 s
+2026-11-26 11:26:56 UTC  slice: posed 8389 in 155 s (54.0/s), {'invalid': 8, 'ok': 8340, 'refusal': 36, 'truncated': 5}, not posed 9611; left 80,749; spent $19.85 of $35.00; call 158 s
+2026-11-26 11:29:38 UTC  slice: posed 8774 in 154 s (57.0/s), {'decline': 1, 'invalid': 5, 'ok': 8730, 'refusal': 29, 'truncated': 9}, not posed 9226; left 71,975; spent $20.92 of $35.00; call 155 s
+2026-11-26 11:32:21 UTC  slice: posed 8238 in 154 s (53.4/s), {'invalid': 12, 'ok': 8182, 'refusal': 35, 'truncated': 9}, not posed 9762; left 63,737; spent $22.01 of $35.00; call 157 s
+2026-11-26 11:35:06 UTC  slice: posed 8505 in 154 s (55.2/s), {'invalid': 13, 'ok': 8453, 'refusal': 33, 'truncated': 6}, not posed 9495; left 55,232; spent $22.98 of $35.00; call 158 s
+2026-11-26 11:37:48 UTC  slice: posed 8425 in 155 s (54.5/s), {'decline': 2, 'invalid': 5, 'ok': 8368, 'refusal': 45, 'truncated': 5}, not posed 9575; left 46,807; spent $24.11 of $35.00; call 157 s
+2026-11-26 11:40:31 UTC  slice: posed 7732 in 153 s (50.7/s), {'decline': 1, 'invalid': 9, 'ok': 7684, 'refusal': 29, 'truncated': 9}, not posed 10268; left 39,075; spent $25.11 of $35.00; call 158 s
+2026-11-26 11:43:13 UTC  slice: posed 7719 in 155 s (49.7/s), {'invalid': 8, 'ok': 7669, 'refusal': 36, 'truncated': 6}, not posed 10281; left 31,356; spent $25.95 of $35.00; call 156 s
+2026-11-26 11:45:58 UTC  slice: posed 7618 in 154 s (49.4/s), {'invalid': 5, 'ok': 7565, 'refusal': 41, 'truncated': 7}, not posed 10382; left 23,738; spent $26.96 of $35.00; call 158 s
+2026-11-26 11:48:41 UTC  slice: posed 7852 in 154 s (50.9/s), {'invalid': 12, 'ok': 7793, 'refusal': 42, 'truncated': 5}, not posed 10148; left 15,886; spent $27.87 of $35.00; call 156 s
+2026-11-26 11:51:23 UTC  slice: posed 7202 in 155 s (46.4/s), {'decline': 2, 'invalid': 4, 'ok': 7149, 'refusal': 34, 'truncated': 13}, not posed 8684; left 8,684; spent $28.78 of $35.00; call 156 s
+2026-11-26 11:55:42 UTC  slice: posed 6610 in 122 s (54.0/s), {'invalid': 11, 'ok': 6565, 'refusal': 25, 'truncated': 9}, not posed 0; left 0; spent $30.08 of $35.00; call 123 s
+2026-11-26 11:56:33 UTC  retry: posed 11 in 30 s (0.4/s), {'ok': 11}, not posed 0; left 0; spent $30.12 of $35.00; call 31 s

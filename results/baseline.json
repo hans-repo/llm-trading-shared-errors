@@ -1,0 +1,81 @@
+{
+ "test_cases": 300,
+ "systems": [
+  "Loughran-McDonald",
+  "Harvard IV-4",
+  "VADER",
+  "TextBlob"
+ ],
+ "rho": -0.16334129218232799,
+ "pairwise": {
+  "Loughran-McDonald / Harvard IV-4": -0.6150691421295946,
+  "Loughran-McDonald / VADER": -0.15076955175807544,
+  "Loughran-McDonald / TextBlob": -0.3108498704290349,
+  "Harvard IV-4 / VADER": 0.5427921217627784,
+  "Harvard IV-4 / TextBlob": 0.04788637959656162,
+  "VADER / TextBlob": -0.36550878221003646
+ },
+ "per_system": {
+  "Loughran-McDonald": {
+   "moves": 0.8333333333333334,
+   "follows": 0.5,
+   "move": 10.829366449158055,
+   "rms": 58.88938979276413,
+   "follows_base": 0.5,
+   "against_base": 0.32666666666666666,
+   "move_base": 10.96432224236927,
+   "follows_quote": 0.5,
+   "against_quote": 0.34,
+   "move_quote": 10.69441065594684
+  },
+  "Harvard IV-4": {
+   "moves": 0.8433333333333334,
+   "follows": 0.5,
+   "move": 6.880857402903346,
+   "rms": 41.18920055216989,
+   "follows_base": 0.5,
+   "against_base": 0.3466666666666667,
+   "move_base": 6.301161607115776,
+   "follows_quote": 0.5,
+   "against_quote": 0.34,
+   "move_quote": 7.460553198690917
+  },
+  "VADER": {
+   "moves": 0.8333333333333334,
+   "follows": 0.6633333333333333,
+   "move": 17.064860718228992,
+   "rms": 32.564936508109284,
+   "follows_base": 0.64,
+   "against_base": 0.18666666666666668,
+   "move_base": 15.336179101056132,
+   "follows_quote": 0.6866666666666666,
+   "against_quote": 0.15333333333333332,
+   "move_quote": 18.793542335401852
+  },
+  "TextBlob": {
+   "moves": 1.0,
+   "follows": 0.5,
+   "move": 1.2763815044166027,
+   "rms": 20.2988062081677,
+   "follows_base": 0.5266666666666666,
+   "against_base": 0.47333333333333333,
+   "move_base": 1.987931858443958,
+   "follows_quote": 0.47333333333333333,
+   "against_quote": 0.5266666666666666,
+   "move_quote": 0.5648311503892475
+  }
+ },
+ "by_subject": {
+  "base": {
+   "test_cases": 150,
+   "rho": -0.14904109530146414
+  },
+  "quote": {
+   "test_cases": 150,
+   "rho": -0.17855876978329333
+  }
+ },
+ "planted_without_currency": 0,
+ "llm_rhox": 0.3311017083673817,
+ "llm_move": 23.373150935986384
+}

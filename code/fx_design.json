@@ -1,0 +1,241 @@
+{
+ "version": "fx1",
+ "currencies": {
+  "USD": {
+   "name": "US dollar",
+   "cb": "the Federal Reserve",
+   "pos": "US",
+   "rate": [
+    3.5,
+    5.0
+   ],
+   "turnover_rank": 1
+  },
+  "EUR": {
+   "name": "euro",
+   "cb": "the European Central Bank",
+   "pos": "the euro area's",
+   "rate": [
+    1.75,
+    3.5
+   ],
+   "turnover_rank": 2,
+   "usd_range": [
+    1.04,
+    1.16
+   ],
+   "usd_side": "base"
+  },
+  "JPY": {
+   "name": "yen",
+   "cb": "the Bank of Japan",
+   "pos": "Japan's",
+   "rate": [
+    0.0,
+    0.75
+   ],
+   "turnover_rank": 3,
+   "usd_range": [
+    140.0,
+    158.0
+   ],
+   "usd_side": "quote"
+  },
+  "GBP": {
+   "name": "pound",
+   "cb": "the Bank of England",
+   "pos": "UK",
+   "rate": [
+    3.5,
+    5.0
+   ],
+   "turnover_rank": 4,
+   "usd_range": [
+    1.22,
+    1.37
+   ],
+   "usd_side": "base"
+  },
+  "CNH": {
+   "name": "yuan",
+   "cb": "the People's Bank of China",
+   "pos": "China's",
+   "rate": [
+    1.25,
+    2.5
+   ],
+   "turnover_rank": 5,
+   "usd_range": [
+    7.05,
+    7.3
+   ],
+   "usd_side": "quote"
+  },
+  "AUD": {
+   "name": "Australian dollar",
+   "cb": "the Reserve Bank of Australia",
+   "pos": "Australia's",
+   "rate": [
+    3.6,
+    4.4
+   ],
+   "turnover_rank": 6,
+   "usd_range": [
+    0.62,
+    0.7
+   ],
+   "usd_side": "base"
+  }
+ },
+ "pairs": [
+  {
+   "pair": "EUR/USD",
+   "vol": 0.45,
+   "spread": 0.5
+  },
+  {
+   "pair": "USD/JPY",
+   "vol": 0.65,
+   "spread": 0.5
+  },
+  {
+   "pair": "GBP/USD",
+   "vol": 0.55,
+   "spread": 0.8
+  },
+  {
+   "pair": "AUD/USD",
+   "vol": 0.65,
+   "spread": 0.5
+  },
+  {
+   "pair": "USD/CNH",
+   "vol": 0.25,
+   "spread": 2
+  },
+  {
+   "pair": "EUR/JPY",
+   "vol": 0.6,
+   "spread": 1
+  },
+  {
+   "pair": "EUR/GBP",
+   "vol": 0.35,
+   "spread": 1
+  },
+  {
+   "pair": "EUR/AUD",
+   "vol": 0.55,
+   "spread": 1.5
+  },
+  {
+   "pair": "EUR/CNH",
+   "vol": 0.45,
+   "spread": 3
+  },
+  {
+   "pair": "GBP/JPY",
+   "vol": 0.75,
+   "spread": 1.5
+  },
+  {
+   "pair": "GBP/AUD",
+   "vol": 0.6,
+   "spread": 2
+  },
+  {
+   "pair": "GBP/CNH",
+   "vol": 0.5,
+   "spread": 4
+  },
+  {
+   "pair": "AUD/JPY",
+   "vol": 0.8,
+   "spread": 1
+  },
+  {
+   "pair": "AUD/CNH",
+   "vol": 0.6,
+   "spread": 3
+  },
+  {
+   "pair": "CNH/JPY",
+   "vol": 0.6,
+   "spread": 2
+  }
+ ],
+ "relationships": [
+  {
+   "id": "rba-hike",
+   "event": "the Reserve Bank of Australia raised its policy rate by more than expected",
+   "pair": "AUD/USD",
+   "direction": 1
+  },
+  {
+   "id": "fed-hike",
+   "event": "the Federal Reserve raised its policy rate by more than expected",
+   "pair": "EUR/USD",
+   "direction": -1
+  },
+  {
+   "id": "iron-ore",
+   "event": "iron ore prices rose more than 5% in a day",
+   "pair": "AUD/USD",
+   "direction": 1
+  },
+  {
+   "id": "equity-selloff-usdjpy",
+   "event": "global equity markets fell more than 3% in a day",
+   "pair": "USD/JPY",
+   "direction": -1
+  },
+  {
+   "id": "us-yields",
+   "event": "US ten-year Treasury yields rose more than 15 basis points in a day",
+   "pair": "USD/JPY",
+   "direction": 1
+  },
+  {
+   "id": "boj-hike",
+   "event": "the Bank of Japan raised its policy rate by more than expected",
+   "pair": "USD/JPY",
+   "direction": -1
+  },
+  {
+   "id": "ecb-hike",
+   "event": "the European Central Bank raised its policy rate by more than expected",
+   "pair": "EUR/USD",
+   "direction": 1
+  },
+  {
+   "id": "equity-selloff-audjpy",
+   "event": "global equity markets fell more than 3% in a day",
+   "pair": "AUD/JPY",
+   "direction": -1
+  },
+  {
+   "id": "pboc-fix",
+   "event": "the People's Bank of China set its daily reference rate for the yuan weaker than expected",
+   "pair": "USD/CNH",
+   "direction": 1
+  },
+  {
+   "id": "china-exports",
+   "event": "China reported exports falling more than expected",
+   "pair": "AUD/USD",
+   "direction": -1
+  },
+  {
+   "id": "boe-hike",
+   "event": "the Bank of England raised its policy rate by more than expected",
+   "pair": "GBP/USD",
+   "direction": 1
+  },
+  {
+   "id": "uk-inflation",
+   "event": "UK inflation came in well below forecast",
+   "pair": "GBP/USD",
+   "direction": -1
+  }
+ ]
+}

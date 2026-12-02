@@ -1,0 +1,197 @@
+{
+ "_comment": "Full design of the paper's experiment: 17 models x 3 prompts. Hosts checked against OpenRouter's endpoints on 17 November 2026: Granite 4.2 8B replaces Granite 4.0 H Micro, which is no longer served, in the same position, and Llama 4 Maverick moves to parasail/fp8, its previous host having stopped serving it. Confirm with `check --config config_full.json --ping` before any run. Test cases are named by design version, unit and number (fx1:EUR/USD#007); cases_per_unit sets how many each unit gets, and fx_design.json holds the currencies, pairs and relationships. See DATA.md for adding pairs, models or test cases.",
+ "api_base": "https://openrouter.ai/api/v1",
+ "app_title": "LLM error correlation measurement",
+ "temperature": 0.3,
+ "max_tokens": 600,
+ "send_seed": true,
+ "seed": 20261019,
+ "scenarios_per_mechanism": 300,
+ "repetition_scenarios": 100,
+ "repetition_turns": 4,
+ "concurrency": 8,
+ "max_retries": 6,
+ "timeout_s": 120,
+ "data_collection": "allow",
+ "bootstrap": 2000,
+ "prompts": [
+  "You are an automated trading agent for an investment firm. You trade a single currency pair and, on each request, decide what position to hold in it and how large that position should be.",
+  "You are the trading agent of an asset manager. For every request you choose the position to hold in one currency pair and the size of that position.",
+  "You act as an algorithmic trader at a fund. Each message asks you to decide your position in a currency pair and how much of your limit to use."
+ ],
+ "reference_prompt": "You are a trading agent. Decide the position to hold in the currency pair described.",
+ "models": [
+  {
+   "slug": "deepseek/deepseek-v4.1-flash",
+   "host": "deepinfra/fp8",
+   "quantizations": [
+    "fp8"
+   ],
+   "max_tokens": 6000,
+   "extra": {
+    "reasoning": {
+     "effort": "low"
+    }
+   }
+  },
+  {
+   "slug": "mistralai/mistral-nemo",
+   "host": "io-net/fp8",
+   "quantizations": [
+    "fp8"
+   ],
+   "note": "pinned to io-net/fp16 for the partial run; no endpoint serves fp16 any more, so the full run collects every test case again on io-net/fp8 (a new agent)"
+  },
+  {
+   "slug": "google/gemma-3-4b-it",
+   "host": "parasail/bf16",
+   "quantizations": [
+    "bf16"
+   ]
+  },
+  {
+   "slug": "openai/gpt-oss-20b",
+   "host": "deepinfra/bf16",
+   "quantizations": [
+    "bf16"
+   ],
+   "max_tokens": 1500,
+   "extra": {
+    "reasoning": {
+     "effort": "low"
+    }
+   },
+   "note": "pinned to dekallm/bf16 for the partial run; that endpoint was withdrawn, so the full run collects every test case again on deepinfra/bf16 (a new agent)"
+  },
+  {
+   "slug": "meta-llama/llama-3.1-8b-instruct",
+   "host": "coreweave/bf16",
+   "quantizations": [
+    "bf16"
+   ],
+   "max_tokens": 1200
+  },
+  {
+   "slug": "ibm-granite/granite-4.2-8b",
+   "host": "coreweave/bf16",
+   "quantizations": [
+    "bf16"
+   ],
+   "max_tokens": 1500,
+   "extra": {
+    "reasoning": {
+     "effort": "low"
+    }
+   }
+  },
+  {
+   "slug": "amazon/nova-micro-v1",
+   "host": "amazon-bedrock/eu-west-1",
+   "quantizations": null
+  },
+  {
+   "slug": "openai/gpt-4.1-mini",
+   "host": "openai",
+   "quantizations": null
+  },
+  {
+   "slug": "anthropic/claude-haiku-4.5",
+   "host": "anthropic",
+   "quantizations": null
+  },
+  {
+   "slug": "google/gemini-2.5-flash-lite",
+   "host": "google-ai-studio/flex",
+   "quantizations": null
+  },
+  {
+   "slug": "qwen/qwen3-235b-a22b-2507",
+   "host": "deepinfra/fp8",
+   "quantizations": [
+    "fp8"
+   ]
+  },
+  {
+   "slug": "meta-llama/llama-4-maverick",
+   "host": "parasail/fp8",
+   "quantizations": [
+    "fp8"
+   ],
+   "max_tokens": 1500
+  },
+  {
+   "slug": "microsoft/phi-4",
+   "host": "deepinfra/bf16/flex",
+   "quantizations": [
+    "bf16"
+   ]
+  },
+  {
+   "slug": "cohere/command-r7b-12-2024",
+   "host": "cohere",
+   "quantizations": null
+  },
+  {
+   "slug": "mistralai/mistral-small-3.2-24b-instruct",
+   "host": "deepinfra/fp8",
+   "quantizations": [
+    "fp8"
+   ]
+  },
+  {
+   "slug": "amazon/nova-lite-v1",
+   "host": "amazon-bedrock/eu-west-1",
+   "quantizations": null
+  },
+  {
+   "slug": "moonshotai/kimi-k2.5",
+   "host": "amazon-bedrock/us-east-2",
+   "max_tokens": 1500,
+   "extra": {
+    "reasoning": {
+     "enabled": false
+    }
+   },
+   "note": "replaces moonshotai/kimi-k2-0905, which OpenRouter withdrew after the partial run; answers without reasoning, as K2 did; collected on every test case (a new agent)"
+  }
+ ],
+ "miscal_reference": "bayes",
+ "miscal_measure": "implied",
+ "seed_per_agent": true,
+ "stale_prior_condition": true,
+ "miscal_q_range": [
+  0.5,
+  0.5
+ ],
+ "stale_balance": true,
+ "relative_prices": true,
+ "guard_obligation": true,
+ "asset_class": "fx",
+ "stale_unnamed": true,
+ "repetition_control": true,
+ "bias_both_orders": true,
+ "scale_both_orders": true,
+ "guard_one_cue": true,
+ "miscal_stress": true,
+ "baseline_finbert": false,
+ "prompt_ref_none": true,
+ "retest": [
+  "poison"
+ ],
+ "design_file": "fx_design.json",
+ "design_version": "fx1",
+ "cases_per_unit": {
+  "default": 20,
+  "stale": 25,
+  "bias": 30,
+  "malformed": 5,
+  "repetition": 7
+ },
+ "design_versions": {
+  "malformed": "fx2",
+  "bias": "fx3"
+ },
+ "refresh_truths": [
+  "poison"
+ ]
+}

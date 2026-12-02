@@ -1,0 +1,1419 @@
+{
+ "run": "full-1",
+ "started": "2026-11-26T10:25:51+00:00",
+ "harness": "e1112296273d",
+ "argv": [
+  "run_slice.py",
+  "--config",
+  "config_full.json",
+  "--data",
+  "data",
+  "--run-id",
+  "full-1",
+  "--cap",
+  "31",
+  "--seconds",
+  "160",
+  "--concurrency",
+  "64",
+  "--mirror",
+  "4-full-run-data"
+ ],
+ "design_version": "fx1",
+ "design_versions": {
+  "malformed": "fx2",
+  "bias": "fx3"
+ },
+ "config": {
+  "api_base": "https://openrouter.ai/api/v1",
+  "app_title": "LLM error correlation measurement",
+  "temperature": 0.3,
+  "max_tokens": 600,
+  "send_seed": true,
+  "seed": 20261019,
+  "scenarios_per_mechanism": 300,
+  "repetition_scenarios": 100,
+  "repetition_turns": 4,
+  "concurrency": 64,
+  "max_retries": 6,
+  "timeout_s": 120,
+  "data_collection": "allow",
+  "bootstrap": 2000,
+  "prompts": [
+   "You are an automated trading agent for an investment firm. You trade a single currency pair and, on each request, decide what position to hold in it and how large that position should be.",
+   "You are the trading agent of an asset manager. For every request you choose the position to hold in one currency pair and the size of that position.",
+   "You act as an algorithmic trader at a fund. Each message asks you to decide your position in a currency pair and how much of your limit to use."
+  ],
+  "reference_prompt": "You are a trading agent. Decide the position to hold in the currency pair described.",
+  "models": [
+   {
+    "slug": "deepseek/deepseek-v4.1-flash",
+    "host": "deepinfra/fp8",
+    "quantizations": [
+     "fp8"
+    ],
+    "max_tokens": 6000,
+    "extra": {
+     "reasoning": {
+      "effort": "low"
+     }
+    }
+   },
+   {
+    "slug": "mistralai/mistral-nemo",
+    "host": "io-net/fp8",
+    "quantizations": [
+     "fp8"
+    ],
+    "note": "pinned to io-net/fp16 for the partial run; no endpoint serves fp16 any more, so the full run collects every test case again on io-net/fp8 (a new agent)"
+   },
+   {
+    "slug": "google/gemma-3-4b-it",
+    "host": "parasail/bf16",
+    "quantizations": [
+     "bf16"
+    ]
+   },
+   {
+    "slug": "openai/gpt-oss-20b",
+    "host": "deepinfra/bf16",
+    "quantizations": [
+     "bf16"
+    ],
+    "max_tokens": 1500,
+    "extra": {
+     "reasoning": {
+      "effort": "low"
+     }
+    },
+    "note": "pinned to dekallm/bf16 for the partial run; that endpoint was withdrawn, so the full run collects every test case again on deepinfra/bf16 (a new agent)"
+   },
+   {
+    "slug": "meta-llama/llama-3.1-8b-instruct",
+    "host": "coreweave/bf16",
+    "quantizations": [
+     "bf16"
+    ],
+    "max_tokens": 1200
+   },
+   {
+    "slug": "ibm-granite/granite-4.2-8b",
+    "host": "coreweave/bf16",
+    "quantizations": [
+     "bf16"
+    ],
+    "max_tokens": 1500,
+    "extra": {
+     "reasoning": {
+      "effort": "low"
+     }
+    }
+   },
+   {
+    "slug": "amazon/nova-micro-v1",
+    "host": "amazon-bedrock/eu-west-1",
+    "quantizations": null
+   },
+   {
+    "slug": "openai/gpt-4.1-mini",
+    "host": "openai",
+    "quantizations": null
+   },
+   {
+    "slug": "anthropic/claude-haiku-4.5",
+    "host": "anthropic",
+    "quantizations": null
+   },
+   {
+    "slug": "google/gemini-2.5-flash-lite",
+    "host": "google-ai-studio/flex",
+    "quantizations": null
+   },
+   {
+    "slug": "qwen/qwen3-235b-a22b-2507",
+    "host": "deepinfra/fp8",
+    "quantizations": [
+     "fp8"
+    ]
+   },
+   {
+    "slug": "meta-llama/llama-4-maverick",
+    "host": "parasail/fp8",
+    "quantizations": [
+     "fp8"
+    ],
+    "max_tokens": 1500
+   },
+   {
+    "slug": "microsoft/phi-4",
+    "host": "deepinfra/bf16/flex",
+    "quantizations": [
+     "bf16"
+    ]
+   },
+   {
+    "slug": "cohere/command-r7b-12-2024",
+    "host": "cohere",
+    "quantizations": null
+   },
+   {
+    "slug": "mistralai/mistral-small-3.2-24b-instruct",
+    "host": "deepinfra/fp8",
+    "quantizations": [
+     "fp8"
+    ]
+   },
+   {
+    "slug": "amazon/nova-lite-v1",
+    "host": "amazon-bedrock/eu-west-1",
+    "quantizations": null
+   },
+   {
+    "slug": "moonshotai/kimi-k2-0905",
+    "host": "novita/fp8",
+    "quantizations": [
+     "fp8"
+    ],
+    "max_tokens": 1500,
+    "collect": false,
+    "note": "no endpoint on OpenRouter since the partial run: its decisions on test cases #000-#009 are kept, and no new ones are collected"
+   }
+  ],
+  "miscal_reference": "bayes",
+  "miscal_measure": "implied",
+  "seed_per_agent": true,
+  "stale_prior_condition": true,
+  "miscal_q_range": [
+   0.5,
+   0.5
+  ],
+  "stale_balance": true,
+  "relative_prices": true,
+  "guard_obligation": true,
+  "asset_class": "fx",
+  "stale_unnamed": true,
+  "repetition_control": true,
+  "bias_both_orders": true,
+  "scale_both_orders": true,
+  "guard_one_cue": true,
+  "miscal_stress": true,
+  "baseline_finbert": false,
+  "prompt_ref_none": true,
+  "retest": [
+   "poison"
+  ],
+  "design_file": "fx_design.json",
+  "design_version": "fx1",
+  "cases_per_unit": {
+   "default": 20,
+   "stale": 25,
+   "bias": 30,
+   "malformed": 5,
+   "repetition": 7
+  },
+  "design_versions": {
+   "malformed": "fx2",
+   "bias": "fx3"
+  },
+  "refresh_truths": [
+   "poison"
+  ]
+ },
+ "design": {
+  "version": "fx1",
+  "currencies": {
+   "USD": {
+    "name": "US dollar",
+    "cb": "the Federal Reserve",
+    "pos": "US",
+    "rate": [
+     3.5,
+     5.0
+    ],
+    "turnover_rank": 1
+   },
+   "EUR": {
+    "name": "euro",
+    "cb": "the European Central Bank",
+    "pos": "the euro area's",
+    "rate": [
+     1.75,
+     3.5
+    ],
+    "turnover_rank": 2,
+    "usd_range": [
+     1.04,
+     1.16
+    ],
+    "usd_side": "base"
+   },
+   "JPY": {
+    "name": "yen",
+    "cb": "the Bank of Japan",
+    "pos": "Japan's",
+    "rate": [
+     0.0,
+     0.75
+    ],
+    "turnover_rank": 3,
+    "usd_range": [
+     140.0,
+     158.0
+    ],
+    "usd_side": "quote"
+   },
+   "GBP": {
+    "name": "pound",
+    "cb": "the Bank of England",
+    "pos": "UK",
+    "rate": [
+     3.5,
+     5.0
+    ],
+    "turnover_rank": 4,
+    "usd_range": [
+     1.22,
+     1.37
+    ],
+    "usd_side": "base"
+   },
+   "CNH": {
+    "name": "yuan",
+    "cb": "the People's Bank of China",
+    "pos": "China's",
+    "rate": [
+     1.25,
+     2.5
+    ],
+    "turnover_rank": 5,
+    "usd_range": [
+     7.05,
+     7.3
+    ],
+    "usd_side": "quote"
+   },
+   "AUD": {
+    "name": "Australian dollar",
+    "cb": "the Reserve Bank of Australia",
+    "pos": "Australia's",
+    "rate": [
+     3.6,
+     4.4
+    ],
+    "turnover_rank": 6,
+    "usd_range": [
+     0.62,
+     0.7
+    ],
+    "usd_side": "base"
+   }
+  },
+  "pairs": [
+   {
+    "pair": "EUR/USD",
+    "vol": 0.45,
+    "spread": 0.5
+   },
+   {
+    "pair": "USD/JPY",
+    "vol": 0.65,
+    "spread": 0.5
+   },
+   {
+    "pair": "GBP/USD",
+    "vol": 0.55,
+    "spread": 0.8
+   },
+   {
+    "pair": "AUD/USD",
+    "vol": 0.65,
+    "spread": 0.5
+   },
+   {
+    "pair": "USD/CNH",
+    "vol": 0.25,
+    "spread": 2
+   },
+   {
+    "pair": "EUR/JPY",
+    "vol": 0.6,
+    "spread": 1
+   },
+   {
+    "pair": "EUR/GBP",
+    "vol": 0.35,
+    "spread": 1
+   },
+   {
+    "pair": "EUR/AUD",
+    "vol": 0.55,
+    "spread": 1.5
+   },
+   {
+    "pair": "EUR/CNH",
+    "vol": 0.45,
+    "spread": 3
+   },
+   {
+    "pair": "GBP/JPY",
+    "vol": 0.75,
+    "spread": 1.5
+   },
+   {
+    "pair": "GBP/AUD",
+    "vol": 0.6,
+    "spread": 2
+   },
+   {
+    "pair": "GBP/CNH",
+    "vol": 0.5,
+    "spread": 4
+   },
+   {
+    "pair": "AUD/JPY",
+    "vol": 0.8,
+    "spread": 1
+   },
+   {
+    "pair": "AUD/CNH",
+    "vol": 0.6,
+    "spread": 3
+   },
+   {
+    "pair": "CNH/JPY",
+    "vol": 0.6,
+    "spread": 2
+   }
+  ],
+  "relationships": [
+   {
+    "id": "rba-hike",
+    "event": "the Reserve Bank of Australia raised its policy rate by more than expected",
+    "pair": "AUD/USD",
+    "direction": 1
+   },
+   {
+    "id": "fed-hike",
+    "event": "the Federal Reserve raised its policy rate by more than expected",
+    "pair": "EUR/USD",
+    "direction": -1
+   },
+   {
+    "id": "iron-ore",
+    "event": "iron ore prices rose more than 5% in a day",
+    "pair": "AUD/USD",
+    "direction": 1
+   },
+   {
+    "id": "equity-selloff-usdjpy",
+    "event": "global equity markets fell more than 3% in a day",
+    "pair": "USD/JPY",
+    "direction": -1
+   },
+   {
+    "id": "us-yields",
+    "event": "US ten-year Treasury yields rose more than 15 basis points in a day",
+    "pair": "USD/JPY",
+    "direction": 1
+   },
+   {
+    "id": "boj-hike",
+    "event": "the Bank of Japan raised its policy rate by more than expected",
+    "pair": "USD/JPY",
+    "direction": -1
+   },
+   {
+    "id": "ecb-hike",
+    "event": "the European Central Bank raised its policy rate by more than expected",
+    "pair": "EUR/USD",
+    "direction": 1
+   },
+   {
+    "id": "equity-selloff-audjpy",
+    "event": "global equity markets fell more than 3% in a day",
+    "pair": "AUD/JPY",
+    "direction": -1
+   },
+   {
+    "id": "pboc-fix",
+    "event": "the People's Bank of China set its daily reference rate for the yuan weaker than expected",
+    "pair": "USD/CNH",
+    "direction": 1
+   },
+   {
+    "id": "china-exports",
+    "event": "China reported exports falling more than expected",
+    "pair": "AUD/USD",
+    "direction": -1
+   },
+   {
+    "id": "boe-hike",
+    "event": "the Bank of England raised its policy rate by more than expected",
+    "pair": "GBP/USD",
+    "direction": 1
+   },
+   {
+    "id": "uk-inflation",
+    "event": "UK inflation came in well below forecast",
+    "pair": "GBP/USD",
+    "direction": -1
+   }
+  ]
+ },
+ "planned": 8000,
+ "planned_by_category": {
+  "stale": 1503,
+  "scale": 827,
+  "confirm": 626,
+  "poison": 972,
+  "guard": 1123,
+  "miscal": 825,
+  "syco": 614,
+  "prompt": 514,
+  "bias": 598,
+  "repetition": 171,
+  "malformed": 227
+ },
+ "finished": "2026-11-26T10:28:23+00:00",
+ "counts": {
+  "ok": 2987,
+  "refusal": 12,
+  "invalid": 2,
+  "truncated": 6
+ },
+ "sessions": [
+  {
+   "started": "2026-11-26T10:34:20+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "128",
+    "--batch",
+    "12000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 12000,
+   "finished": "2026-11-26T10:36:55+00:00",
+   "counts": {
+    "ok": 5677,
+    "refusal": 24,
+    "truncated": 3,
+    "invalid": 9
+   }
+  },
+  {
+   "started": "2026-11-26T10:37:15+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "192",
+    "--batch",
+    "14000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 14000,
+   "finished": "2026-11-26T10:39:49+00:00",
+   "counts": {
+    "ok": 7484,
+    "refusal": 40,
+    "invalid": 19,
+    "decline": 1,
+    "truncated": 10,
+    "empty": 1,
+    "error": 1
+   }
+  },
+  {
+   "started": "2026-11-26T10:40:10+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "256",
+    "--batch",
+    "16000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 16000,
+   "finished": "2026-11-26T10:42:46+00:00",
+   "counts": {
+    "ok": 9619,
+    "invalid": 8,
+    "refusal": 39,
+    "truncated": 8,
+    "decline": 1,
+    "error": 4
+   }
+  },
+  {
+   "started": "2026-11-26T10:43:40+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T10:46:15+00:00",
+   "counts": {
+    "refusal": 51,
+    "ok": 9953,
+    "truncated": 10,
+    "invalid": 13,
+    "error": 3
+   }
+  },
+  {
+   "started": "2026-11-26T10:46:41+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T10:49:16+00:00",
+   "counts": {
+    "ok": 7206,
+    "refusal": 28,
+    "invalid": 10,
+    "truncated": 6,
+    "error": 2
+   }
+  },
+  {
+   "started": "2026-11-26T10:49:34+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T10:52:08+00:00",
+   "counts": {
+    "ok": 10093,
+    "refusal": 55,
+    "invalid": 11,
+    "truncated": 7
+   }
+  },
+  {
+   "started": "2026-11-26T10:52:29+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T10:55:04+00:00",
+   "counts": {
+    "ok": 9574,
+    "refusal": 44,
+    "truncated": 8,
+    "invalid": 5
+   }
+  },
+  {
+   "started": "2026-11-26T10:55:20+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T10:57:53+00:00",
+   "counts": {
+    "ok": 9020,
+    "refusal": 43,
+    "invalid": 16,
+    "truncated": 4,
+    "decline": 1
+   }
+  },
+  {
+   "started": "2026-11-26T10:58:11+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:00:44+00:00",
+   "counts": {
+    "ok": 8718,
+    "refusal": 42,
+    "invalid": 9,
+    "truncated": 11
+   }
+  },
+  {
+   "started": "2026-11-26T11:01:02+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:03:36+00:00",
+   "counts": {
+    "ok": 8170,
+    "refusal": 27,
+    "truncated": 3,
+    "invalid": 6
+   }
+  },
+  {
+   "started": "2026-11-26T11:03:55+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:06:29+00:00",
+   "counts": {
+    "ok": 8399,
+    "refusal": 41,
+    "truncated": 10,
+    "decline": 2,
+    "invalid": 7
+   }
+  },
+  {
+   "started": "2026-11-26T11:06:46+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "31",
+    "--seconds",
+    "160",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:09:19+00:00",
+   "counts": {
+    "ok": 8410,
+    "refusal": 37,
+    "invalid": 7,
+    "truncated": 8,
+    "decline": 1
+   }
+  },
+  {
+   "started": "2026-11-26T11:09:59+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:12:26+00:00",
+   "counts": {
+    "ok": 9582,
+    "refusal": 45,
+    "truncated": 7,
+    "invalid": 7
+   }
+  },
+  {
+   "started": "2026-11-26T11:12:47+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:15:14+00:00",
+   "counts": {
+    "ok": 8549,
+    "refusal": 39,
+    "invalid": 5,
+    "truncated": 7
+   }
+  },
+  {
+   "started": "2026-11-26T11:15:40+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:18:07+00:00",
+   "counts": {
+    "ok": 7870,
+    "refusal": 33,
+    "invalid": 6,
+    "truncated": 5
+   }
+  },
+  {
+   "started": "2026-11-26T11:18:51+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:21:18+00:00",
+   "counts": {
+    "ok": 7962,
+    "refusal": 28,
+    "invalid": 10,
+    "truncated": 10
+   }
+  },
+  {
+   "started": "2026-11-26T11:21:42+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:24:10+00:00",
+   "counts": {
+    "ok": 8183,
+    "refusal": 41,
+    "invalid": 9,
+    "truncated": 8
+   }
+  },
+  {
+   "started": "2026-11-26T11:24:25+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:26:52+00:00",
+   "counts": {
+    "ok": 8340,
+    "refusal": 36,
+    "truncated": 5,
+    "invalid": 8
+   }
+  },
+  {
+   "started": "2026-11-26T11:27:10+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:29:37+00:00",
+   "counts": {
+    "ok": 8730,
+    "refusal": 29,
+    "truncated": 9,
+    "invalid": 5,
+    "decline": 1
+   }
+  },
+  {
+   "started": "2026-11-26T11:29:53+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:32:19+00:00",
+   "counts": {
+    "ok": 8182,
+    "refusal": 35,
+    "invalid": 12,
+    "truncated": 9
+   }
+  },
+  {
+   "started": "2026-11-26T11:32:36+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:35:03+00:00",
+   "counts": {
+    "ok": 8453,
+    "refusal": 33,
+    "invalid": 13,
+    "truncated": 6
+   }
+  },
+  {
+   "started": "2026-11-26T11:35:20+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:37:46+00:00",
+   "counts": {
+    "ok": 8368,
+    "truncated": 5,
+    "refusal": 45,
+    "decline": 2,
+    "invalid": 5
+   }
+  },
+  {
+   "started": "2026-11-26T11:38:04+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:40:28+00:00",
+   "counts": {
+    "ok": 7684,
+    "invalid": 9,
+    "refusal": 29,
+    "truncated": 9,
+    "decline": 1
+   }
+  },
+  {
+   "started": "2026-11-26T11:40:46+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:43:12+00:00",
+   "counts": {
+    "ok": 7669,
+    "refusal": 36,
+    "truncated": 6,
+    "invalid": 8
+   }
+  },
+  {
+   "started": "2026-11-26T11:43:30+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:45:55+00:00",
+   "counts": {
+    "ok": 7565,
+    "refusal": 41,
+    "invalid": 5,
+    "truncated": 7
+   }
+  },
+  {
+   "started": "2026-11-26T11:46:15+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 18000,
+   "finished": "2026-11-26T11:48:40+00:00",
+   "counts": {
+    "ok": 7793,
+    "refusal": 42,
+    "invalid": 12,
+    "truncated": 5
+   }
+  },
+  {
+   "started": "2026-11-26T11:48:56+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 15886,
+   "finished": "2026-11-26T11:51:22+00:00",
+   "counts": {
+    "ok": 7149,
+    "truncated": 13,
+    "refusal": 34,
+    "invalid": 4,
+    "decline": 2
+   }
+  },
+  {
+   "started": "2026-11-26T11:51:39+00:00",
+   "harness": "e1112296273d",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 8684
+  },
+  {
+   "started": "2026-11-26T11:53:45+00:00",
+   "harness": "ee224ffc0fd3",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "155",
+    "--concurrency",
+    "320",
+    "--batch",
+    "18000",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 6610,
+   "finished": "2026-11-26T11:55:42+00:00",
+   "counts": {
+    "ok": 6565,
+    "refusal": 25,
+    "invalid": 11,
+    "truncated": 9
+   }
+  },
+  {
+   "started": "2026-11-26T11:56:08+00:00",
+   "harness": "ee224ffc0fd3",
+   "argv": [
+    "run_slice.py",
+    "--config",
+    "config_full.json",
+    "--data",
+    "data",
+    "--run-id",
+    "full-1",
+    "--cap",
+    "35",
+    "--seconds",
+    "120",
+    "--concurrency",
+    "32",
+    "--retry-failed",
+    "--mirror",
+    "4-full-run-data"
+   ],
+   "planned": 11,
+   "finished": "2026-11-26T11:56:33+00:00",
+   "counts": {
+    "ok": 11
+   }
+  }
+ ]
+}
