@@ -1,6 +1,6 @@
 # llm-trading-shared-errors
 
-Code and data for measuring how far the errors of LLM trading agents are shared. This is the experiment behind the paper *Coincident errors of LLM trading agents and financial market stability*.
+Code and data for measuring how far the errors of LLM trading agents are shared. This is the experiment behind the paper *Shared errors of LLM trading agents and financial market stability*.
 
 When many firms run trading agents on the same few language models, one error can strike many agents at once. Errors that differ from agent to agent cancel out in the market, but shared errors add up. The experiment measures how alike the errors of different agents are. It poses the same synthetic trading decisions about currency pairs to 51 agents: 17 models from 12 providers, each under three system prompts. For each kind of error, it compares an agent's decision with the decision the same agent makes without the input that causes the error, or with the decision that the test case fixes. The difference is the agent's error, and the correlation of these errors across agents measures how far they are shared.
 
